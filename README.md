@@ -36,7 +36,7 @@ python3 -m http.server 8080
 # abre http://localhost:8080
 ```
 
-Se puede publicar tal cual en GitHub Pages (Settings → Pages → rama `main`, carpeta raíz).
+**Producción:** https://sergio-gonzalez-v.github.io/encaja/ (GitHub Pages, rama `main`, carpeta raíz). Cada push a `main` se publica solo.
 
 ## Estructura
 
@@ -59,8 +59,9 @@ robots.txt, sitemap.xml
 ## Antes de producción
 
 - [ ] Reemplazar `GTM-XXXXXXX` por el contenedor real.
-- [ ] Confirmar dominio: se usa `https://www.encaja.cl` como **[SUPUESTO A VALIDAR]** (NIC Chile pendiente) en canonical, OG, JSON-LD, robots y sitemap.
-- [ ] Crear `assets/og-encaja.png` (1200×630).
+- [x] Dominio de producción: `https://sergio-gonzalez-v.github.io/encaja/` en canonical, OG, JSON-LD, robots y sitemap. Si se registra encaja.cl: agregar `CNAME` y reemplazar la URL.
+- [ ] Enviar el sitemap en Google Search Console (en un sitio de proyecto de GitHub Pages los buscadores no leen `/encaja/robots.txt`).
+- [x] `assets/og-encaja.png` (1200×630). Regenerar con Manrope instalada para que use la tipografía de marca.
 - [ ] Conectar el formulario de técnico a un backend (hoy valida y confirma solo en el navegador).
 - [ ] Validar modelos de referencia y su compatibilidad con cada app con el técnico SEC asesor **[SUPUESTO A VALIDAR]**.
 - [ ] Reemplazar las búsquedas de Mercado Libre por enlaces de afiliado reales (y declararlo en la sección).

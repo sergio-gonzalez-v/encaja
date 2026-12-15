@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.encaja.cl/sitemap.xml
+Sitemap: https://sergio-gonzalez-v.github.io/encaja/sitemap.xml
