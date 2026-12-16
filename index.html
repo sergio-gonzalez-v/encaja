@@ -12,7 +12,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Encaja · Domótica que sí funciona en tu casa</title>
-  <meta name="description" content="Recomendador independiente de domótica en Chile. Te decimos qué interruptores, relés y enchufes inteligentes calzan con tu instalación —sin neutro, caja chica o Wi-Fi débil— y cuándo llamar a un técnico SEC.">
+  <meta name="description" content="Recomendador independiente de domótica en Chile. Te decimos qué interruptor, enchufe o relé inteligente calza con tu instalación antes de que compres, y cuándo conviene un técnico SEC.">
   <link rel="canonical" href="https://sergio-gonzalez-v.github.io/encaja/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#6a3fc8" media="(prefers-color-scheme: light)">
@@ -40,8 +40,9 @@
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components-v2.css">
 
-  <!-- Datos estructurados -->
+  <!-- Datos estructurados (los de cada vista se agregan en #ld-vista) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,10 +56,18 @@
         "logo": "https://sergio-gonzalez-v.github.io/encaja/assets/favicon.svg"
       },
       {
+        "@type": "WebSite",
+        "@id": "https://sergio-gonzalez-v.github.io/encaja/#web",
+        "name": "Encaja",
+        "url": "https://sergio-gonzalez-v.github.io/encaja/",
+        "inLanguage": "es-CL",
+        "publisher": { "@id": "https://sergio-gonzalez-v.github.io/encaja/#org" }
+      },
+      {
         "@type": "WebApplication",
         "@id": "https://sergio-gonzalez-v.github.io/encaja/#app",
         "name": "Encaja · Diagnóstico de compatibilidad domótica",
-        "url": "https://sergio-gonzalez-v.github.io/encaja/",
+        "url": "https://sergio-gonzalez-v.github.io/encaja/#/diagnostico/paso-1",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web",
         "inLanguage": "es-CL",
@@ -66,38 +75,13 @@
         "description": "Diagnóstico de 6 preguntas que recomienda interruptores, relés y enchufes inteligentes compatibles con tu instalación eléctrica.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" },
         "publisher": { "@id": "https://sergio-gonzalez-v.github.io/encaja/#org" }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://sergio-gonzalez-v.github.io/encaja/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cuánto cuesta el diagnóstico?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Es gratis, toma 3 minutos y no necesitas registrarte." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Encaja vende equipos?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No vendemos equipos. Recomendamos por compatibilidad con tu casa y te avisamos cuando un enlace sea de afiliado." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Encaja certifica mi instalación eléctrica?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Encaja orienta, no certifica instalaciones eléctricas. Si detectamos un riesgo, te recomendamos un técnico SEC antes de comprar." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Qué pasa si no sé si tengo cable neutro?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Puedes elegir “No estoy seguro” y seguir: solo te recomendaremos equipos que funcionan sin neutro." }
-          }
-        ]
       }
     ]
   }
   </script>
+  <script type="application/ld+json" id="ld-vista">{}</script>
 </head>
-<body>
+<body data-layout="site">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
   height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
@@ -113,7 +97,10 @@
     </symbol>
   </svg>
 
-  <header class="header">
+  <div id="stage-banner"></div>
+
+  <!-- Header · Arquitectura v2 -->
+  <header class="header header--site">
     <div class="container header__inner">
       <a class="logo logo--header" href="#/" aria-label="Encaja, ir al inicio">
         <svg class="logo__iso" aria-hidden="true"><use href="#isotipo"/></svg>
@@ -121,9 +108,9 @@
       </a>
       <nav class="header__nav" aria-label="Principal">
         <ul class="nav-list">
-          <li><a class="nav-link" href="#/kits">Kits</a></li>
+          <li><a class="nav-link" href="#/soluciones">Soluciones</a></li>
           <li><a class="nav-link" href="#/guias">Guías</a></li>
-          <li><a class="nav-link" href="#/tecnico">Técnicos SEC</a></li>
+          <li><a class="nav-link" href="#/tecnicos">Técnicos SEC</a></li>
           <li><a class="nav-link" href="#/como-elegimos">Cómo elegimos</a></li>
           <li><a class="btn btn--primary" href="#/diagnostico/paso-1" data-event="diagnostic_start" data-cta-location="header">Revisa tu casa</a></li>
         </ul>
@@ -134,13 +121,41 @@
     </div>
     <nav class="mobile-menu" id="menu-movil" aria-label="Principal" hidden>
       <ul class="nav-list">
-        <li><a class="nav-link" href="#/kits">Kits</a></li>
+        <li><a class="nav-link" href="#/soluciones">Soluciones</a></li>
         <li><a class="nav-link" href="#/guias">Guías</a></li>
-        <li><a class="nav-link" href="#/tecnico">Técnicos SEC</a></li>
+        <li><a class="nav-link" href="#/tecnicos">Técnicos SEC</a></li>
         <li><a class="nav-link" href="#/como-elegimos">Cómo elegimos</a></li>
         <li><a class="btn btn--primary btn--block" href="#/diagnostico/paso-1" data-event="diagnostic_start" data-cta-location="menu">Revisa tu casa</a></li>
       </ul>
     </nav>
+  </header>
+
+  <!-- Header diagnóstico: logo + Salir (sin navegación completa) -->
+  <header class="header header--diag">
+    <div class="container header__inner">
+      <a class="logo" href="#/" aria-label="Encaja, ir al inicio" data-exit-diag>
+        <svg class="logo__iso" aria-hidden="true"><use href="#isotipo"/></svg>
+        <span class="logo__text" aria-hidden="true">encaja</span>
+      </a>
+      <button class="btn btn--secondary" type="button" data-action="exit-diag">Salir</button>
+    </div>
+  </header>
+
+  <!-- Header portal de técnicos -->
+  <header class="header header--portal">
+    <div class="container header__inner">
+      <div class="portal-brand">
+        <a class="logo" href="#/tecnicos/portal" aria-label="Encaja Técnicos, ir a leads nuevos">
+          <svg class="logo__iso" aria-hidden="true"><use href="#isotipo"/></svg>
+          <span class="logo__text" aria-hidden="true">encaja</span>
+        </a>
+        <span class="portal-tag t-caption">Técnicos</span>
+      </div>
+      <div class="portal-status">
+        <span class="status-dot t-label">Disponible</span>
+        <a class="link-inline" href="#/tecnicos/0412">Mi cuenta</a>
+      </div>
+    </div>
   </header>
 
   <main id="contenido" class="main" tabindex="-1">
@@ -149,9 +164,10 @@
     </noscript>
   </main>
 
+  <!-- Footer · Arquitectura v2 (3 columnas) -->
   <footer class="footer">
     <div class="container footer__inner">
-      <div class="footer__top">
+      <div class="footer__cols">
         <div class="footer__brand">
           <a class="logo" href="#/" aria-label="Encaja, ir al inicio">
             <svg class="logo__iso" aria-hidden="true"><use href="#isotipo"/></svg>
@@ -159,18 +175,28 @@
           </a>
           <p class="t-body-sm c-secondary">Domótica que sí funciona en tu casa.</p>
         </div>
-        <nav aria-label="Soporte">
-          <ul class="footer__links">
-            <li><a href="#/preguntas-frecuentes">Preguntas frecuentes</a></li>
-            <li><a href="#/como-elegimos">Cómo elegimos</a></li>
-            <li><a href="#/sobre-encaja">Sobre Encaja</a></li>
-            <li><a href="#/terminos">Términos</a></li>
-            <li><a href="#/privacidad">Privacidad</a></li>
-          </ul>
+        <nav class="footer__col" aria-labelledby="f-encaja">
+          <h2 id="f-encaja" class="t-caption">Encaja</h2>
+          <a href="#/sobre-encaja">Sobre Encaja</a>
+          <a href="#/como-elegimos">Cómo elegimos</a>
+          <a href="#/preguntas-frecuentes">Preguntas frecuentes</a>
+        </nav>
+        <nav class="footer__col" aria-labelledby="f-parati">
+          <h2 id="f-parati" class="t-caption">Para ti</h2>
+          <a href="#/soluciones">Soluciones</a>
+          <a href="#/guias">Guías</a>
+          <a href="#/tecnicos">Técnicos SEC</a>
+        </nav>
+        <nav class="footer__col" aria-labelledby="f-legal">
+          <h2 id="f-legal" class="t-caption">Legal y técnicos</h2>
+          <a href="#/terminos">Términos</a>
+          <a href="#/privacidad">Privacidad</a>
+          <a href="#/tecnicos/sumate" id="footer-tecnico">¿Eres técnico SEC?</a>
         </nav>
       </div>
       <hr class="divider">
-      <p class="t-caption c-secondary">Encaja orienta, no certifica instalaciones eléctricas. Si detectamos un riesgo, te recomendamos un técnico SEC antes de comprar. Algunos enlaces son de afiliado: así financiamos el servicio sin cobrarte.</p>
+      <p class="t-caption c-secondary">Encaja orienta, no certifica. Cualquier intervención en tu tablero debe hacerla un instalador autorizado SEC.</p>
+      <p class="t-caption c-secondary" id="footer-afiliados" hidden>Algunos enlaces son de afiliado: así financiamos el servicio sin cobrarte.</p>
     </div>
   </footer>
 
@@ -179,8 +205,10 @@
     <p class="t-caption c-secondary">Gratis · 3 minutos · sin registrarte</p>
   </div>
 
+  <div id="dialogs"></div>
   <div class="visually-hidden" aria-live="polite" id="route-announcer"></div>
 
+  <script src="js/content.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

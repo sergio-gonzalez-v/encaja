@@ -68,6 +68,7 @@
   --feedback-info: var(--blue-700);
   --feedback-info-bg: var(--blue-50);
   --focus-ring: var(--blue-700);
+  --surface-scrim: rgb(28 28 26 / 0.5); /* Velo de diálogos (neutral-900 al 50 %) */
 
   /* ---------- Dimensiones ---------- */
   --space-1: 4px;
@@ -96,6 +97,15 @@
   --size-header-desktop: 72px;
   --size-aside: 384px;
   --size-cta-bar: 108px;
+  --size-thumb: 72px;          /* Tarjeta producto MeLi · miniatura */
+  --size-hero-media: 240px;    /* Inicio · imagen hero (móvil) */
+  --size-hero-media-lg: 400px; /* Inicio · imagen hero (desktop) */
+  --size-status: 56px;         /* Icono de estado (enviada / en revisión) */
+  --size-status-icon: 28px;
+  --size-dialog: 480px;        /* Diálogo / hoja */
+  --size-photo-box: 120px;     /* Foto de la caja (lead) */
+  --size-side-nav: 240px;      /* Menú lateral del portal */
+  --size-avatar: 64px;         /* Perfil de técnico */
   --underline-offset: 4px;
   --border-width: 1px;
   --focus-width: 2px;
@@ -167,6 +177,7 @@
     --feedback-info: var(--blue-200);
     --feedback-info-bg: var(--blue-900);
     --focus-ring: var(--blue-200);
+    --surface-scrim: rgb(0 0 0 / 0.6);
     --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px rgb(0 0 0 / 0.3);
   }
 }
