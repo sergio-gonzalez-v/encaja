@@ -36,7 +36,6 @@
      Se mantiene el consejo de seguridad genérico: consultar a un electricista autorizado SEC. */
   var MVP = !atLeast('pmv');
   var TEC_SEC = MVP ? 'un electricista autorizado SEC' : 'un técnico SEC';
-  var RIC_PENDIENTE = '[CONTENIDO PENDIENTE] Resumen de la RIC N°10' + (MVP ? '.' : ' validado por el técnico SEC asesor.');
   if (MVP) {
     C.SOLUCIONES[0].alerta.texto = 'Los relés e interruptores se instalan en la caja. Si no te sientes seguro, pide ayuda a un electricista autorizado SEC.';
     C.GUIAS['cuando-llamar-a-un-tecnico'].titulo = 'Cuándo llamar a un electricista autorizado SEC';
@@ -284,7 +283,7 @@
 
   /* =========================================================
      Motor de recomendación (reglas RIC N°10 · Figma R-01 a R-04)
-     [SUPUESTO A VALIDAR] modelos y compatibilidad con cada app, con el técnico SEC asesor.
+     [SUPUESTO A VALIDAR] modelos y compatibilidad con cada app.
      ========================================================= */
   function isRisk(s) { return s.diferencial === 'no' || s.diferencial === 'no_seguro'; }
   function complete(s) { return KEYS.every(function (k) { return !!s[k]; }); }
@@ -648,9 +647,7 @@
         '<span class="t-caption c-secondary">suele ser el neutro</span>' +
       '</div>' +
       '<p class="t-body-sm c-secondary">Si no lo ves claro, sigue igual: solo te recomendaremos equipos que funcionan sin neutro.</p>' +
-      '<details><summary>Ver qué dice la norma (RIC N°10)</summary>' +
-        '<p class="t-body-sm c-secondary">' + RIC_PENDIENTE + '</p>' +
-      '</details></section>';
+      '</section>';
   }
 
   function viewGuia(slug) {
@@ -669,11 +666,10 @@
         '<section class="prose"><h2 class="t-h2">Cómo reconocerlo</h2><p class="t-body c-secondary">Saca la tapa del interruptor y mira los cables. El neutro suele ser azul o blanco y no llega al interruptor: va unido con otros cables al fondo de la caja.</p></section>' +
         guideReference() +
         '<section class="prose"><h2 class="t-h2">Caso práctico: departamento nuevo vs. casa antigua</h2><p class="t-body c-secondary">En construcciones recientes es común encontrar neutro en la caja. En casas antiguas muchas veces solo hay dos cables: ahí conviene un relé sin neutro.</p></section>' +
-        '<section class="prose"><h2 class="t-h2">Qué significa para tu compra</h2><p class="t-body c-secondary">Con neutro puedes usar un relé estándar, más estable. Sin neutro o con dudas, te sirve un relé sin neutro con capacitor y un hub Zigbee.</p></section>' +
-        '<div>' + accordion('Qué dice la norma (RIC N°10)', RIC_PENDIENTE, false) + '</div>';
+        '<section class="prose"><h2 class="t-h2">Qué significa para tu compra</h2><p class="t-body c-secondary">Con neutro puedes usar un relé estándar, más estable. Sin neutro o con dudas, te sirve un relé sin neutro con capacitor y un hub Zigbee.</p></section>';
     } else {
       body = '<div class="page-title">' + eyebrow(tema.nombre) + '<h1 class="t-h1">' + g.titulo + '</h1><p class="t-body c-secondary">' + g.bajada + '</p></div>' +
-        alertBox('info', 'Guía en preparación', 'Estamos escribiendo esta guía' + (MVP ? '' : ' con el técnico SEC asesor') + '. Mientras, el diagnóstico te dice qué funciona en tu casa.');
+        alertBox('info', 'Guía en preparación', 'Estamos escribiendo esta guía. Mientras, el diagnóstico te dice qué funciona en tu casa.');
     }
     return {
       title: g.titulo, cta: true, ld: ld,
@@ -727,7 +723,7 @@
   function coverageResult() {
     if (state.cobertura === null) return '';
     return state.cobertura
-      ? '<div class="verifier__result verifier__result--ok">' + icon('circle-check', 20) + '<p>Hay técnicos SEC del piloto en tu comuna. Te contactan en 24 h hábiles.</p></div>'
+      ? '<div class="verifier__result verifier__result--ok">' + icon('circle-check', 20) + '<p>Tu comuna está dentro de la zona de esta vista previa.</p></div>'
       : '<div class="verifier__result verifier__result--no">' + icon('triangle-alert', 20) + '<p>Aún no hay técnicos en tu zona. Déjanos tu correo y te avisamos.</p></div>';
   }
 
@@ -903,7 +899,6 @@
         '<section class="prose"><h2 class="t-h2">Qué somos</h2><p class="t-body c-secondary">Un recomendador independiente hecho en Chile. No vendemos productos.</p></section>' +
         '<section class="section"><h2 class="t-h2">Nuestros principios</h2>' +
           steps([['Seguridad primero', MVP ? 'Si vemos un riesgo, te recomendamos consultar a ' + TEC_SEC + ' antes de comprar.' : 'Si vemos un riesgo, te recomendamos un técnico antes que cualquier compra.'], ['Explicar cada recomendación', 'Cada equipo te dice por qué te sirve.'], ['Independencia visible', 'Declaramos nuestros enlaces de afiliado y cómo elegimos.']], true) + '</section>' +
-        '<section class="prose"><h2 class="t-h2">Quiénes somos</h2><p class="t-body c-secondary">[CONTENIDO PENDIENTE] El equipo detrás del proyecto.</p></section>' +
         ctaPanel('Prueba Encaja', 'Revisa tu casa en 3 minutos.', 'about') +
       '</div>'
     };
@@ -1212,7 +1207,7 @@
     var chips = '<div class="stack-2"><div class="chips">' + houseChips(s).map(chip).join('') + '</div><a class="link-inline" href="#/diagnostico/paso-1">Ver y editar tus respuestas</a></div>';
     var kitTitle = '<h2 class="t-h2">' + (risk ? 'Tu kit, para después de la revisión' : 'Tu kit') + '</h2>';
     var asideCommon = '<section class="data-card data-card--subtle" aria-labelledby="eco"><h2 id="eco" class="t-label">' + eco[0] + '</h2><p class="t-body-sm c-secondary">' + eco[1] + '</p></section>' +
-      '<section class="data-card data-card--brand" aria-labelledby="armamos"><h2 id="armamos" class="t-label c-brand">Cómo armamos tu kit</h2><p class="t-body-sm">Reglas de compatibilidad basadas en la RIC N°10' + (MVP ? '' : ', revisadas por un técnico SEC asesor') + '. Orientamos, no certificamos tu instalación.</p><a class="link-inline" href="#/como-elegimos">Cómo elegimos</a></section>';
+      '<section class="data-card data-card--brand" aria-labelledby="armamos"><h2 id="armamos" class="t-label c-brand">Cómo armamos tu kit</h2><p class="t-body-sm">Reglas de compatibilidad basadas en la RIC N°10. Orientamos, no certificamos tu instalación.</p><a class="link-inline" href="#/como-elegimos">Cómo elegimos</a></section>';
 
     var mainHtml, aside;
     if (full) {

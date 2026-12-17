@@ -136,8 +136,7 @@ window.ENCAJA_CONTENT = (function () {
     ['Qué datos pedimos', 'Tus respuestas del diagnóstico (no te identifican) y, solo si lo pides, un correo o teléfono y tu comuna.'],
     ['Correo y recordatorio', 'Si guardas tu kit, te lo enviamos por correo. El recordatorio de 18 h solo se envía si lo aceptas.'],
     ['Datos al técnico', 'Compartimos tu diagnóstico, tu kit y tu contacto con el técnico solo si das tu consentimiento.'],
-    ['Analítica', 'Medimos el uso del sitio sin enviar tu nombre, correo, teléfono ni comuna.'],
-    ['Tus derechos', '[CONTENIDO PENDIENTE] Cómo pedir acceso, corrección o eliminación, según revisión legal.']
+    ['Analítica', 'Medimos el uso del sitio sin enviar tu nombre, correo, teléfono ni comuna.']
   ];
 
   /* ---------- Catálogo de ejemplo (solo vistas previas PMV / Full) ----------
