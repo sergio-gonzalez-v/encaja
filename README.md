@@ -12,7 +12,7 @@ El mismo sitio contiene las tres etapas de Figma (página "5 · Experiencia comp
 
 | Etapa | Cómo verla | Qué cambia |
 |---|---|---|
-| **1 · MVP** (publicada) | URL normal | Sitio completo, diagnóstico de 6 pasos, resultado con búsqueda del modelo de referencia en Mercado Libre, guardar kit, técnicos del piloto. |
+| **1 · MVP** (publicada) | URL normal | Sitio completo, diagnóstico de 6 pasos, resultado con búsqueda del modelo de referencia en Mercado Libre, guardar kit. **Sin servicio de técnicos ni técnico asesor** (17-dic-2026): ante riesgo, solo el consejo de consultar a un electricista autorizado SEC. Las rutas `#/tecnicos*` e `#/instalar*` vuelven al inicio. |
 | **2 · PMV** (vista previa) | `?etapa=pmv` | Resultado con productos de Mercado Libre (afiliado declarado, sello SEC, filtros, costo del kit), guardar por correo con recordatorio, Cómo elegimos con afiliados, línea de afiliados en el footer, `/tecnicos/sumate`. |
 | **3 · Full** (vista previa) | `?etapa=full` | Confirmación de foto (IA), costo total, instalar con técnico (solicitud → buscando → aceptado), encuesta CSAT, portal de técnicos y perfil verificado. |
 

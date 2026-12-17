@@ -12,7 +12,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Encaja · Domótica que sí funciona en tu casa</title>
-  <meta name="description" content="Recomendador independiente de domótica en Chile. Te decimos qué interruptor, enchufe o relé inteligente calza con tu instalación antes de que compres, y cuándo conviene un técnico SEC.">
+  <meta name="description" content="Recomendador independiente de domótica en Chile. Te decimos qué interruptor, enchufe o relé inteligente calza con tu instalación antes de que compres, y cuándo conviene un electricista autorizado SEC.">
   <link rel="canonical" href="https://sergio-gonzalez-v.github.io/encaja/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#6a3fc8" media="(prefers-color-scheme: light)">
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="es_CL">
   <meta property="og:site_name" content="Encaja">
   <meta property="og:title" content="Encaja · Domótica que sí funciona en tu casa">
-  <meta property="og:description" content="Diagnóstico gratis en 3 minutos: qué equipos inteligentes calzan con tu instalación y cuándo conviene un técnico SEC.">
+  <meta property="og:description" content="Diagnóstico gratis en 3 minutos: qué equipos inteligentes calzan con tu instalación y cuándo conviene un electricista autorizado SEC.">
   <meta property="og:url" content="https://sergio-gonzalez-v.github.io/encaja/">
   <meta property="og:image" content="https://sergio-gonzalez-v.github.io/encaja/assets/og-encaja.png">
   <meta property="og:image:width" content="1200">
@@ -110,7 +110,7 @@
         <ul class="nav-list">
           <li><a class="nav-link" href="#/soluciones">Soluciones</a></li>
           <li><a class="nav-link" href="#/guias">Guías</a></li>
-          <li><a class="nav-link" href="#/tecnicos">Técnicos SEC</a></li>
+          <li data-stage-min="pmv" hidden><a class="nav-link" href="#/tecnicos">Técnicos SEC</a></li>
           <li><a class="nav-link" href="#/como-elegimos">Cómo elegimos</a></li>
           <li><a class="btn btn--primary" href="#/diagnostico/paso-1" data-event="diagnostic_start" data-cta-location="header">Revisa tu casa</a></li>
         </ul>
@@ -123,7 +123,7 @@
       <ul class="nav-list">
         <li><a class="nav-link" href="#/soluciones">Soluciones</a></li>
         <li><a class="nav-link" href="#/guias">Guías</a></li>
-        <li><a class="nav-link" href="#/tecnicos">Técnicos SEC</a></li>
+        <li data-stage-min="pmv" hidden><a class="nav-link" href="#/tecnicos">Técnicos SEC</a></li>
         <li><a class="nav-link" href="#/como-elegimos">Cómo elegimos</a></li>
         <li><a class="btn btn--primary btn--block" href="#/diagnostico/paso-1" data-event="diagnostic_start" data-cta-location="menu">Revisa tu casa</a></li>
       </ul>
@@ -185,13 +185,13 @@
           <h2 id="f-parati" class="t-caption">Para ti</h2>
           <a href="#/soluciones">Soluciones</a>
           <a href="#/guias">Guías</a>
-          <a href="#/tecnicos">Técnicos SEC</a>
+          <a href="#/tecnicos" data-stage-min="pmv" hidden>Técnicos SEC</a>
         </nav>
         <nav class="footer__col" aria-labelledby="f-legal">
-          <h2 id="f-legal" class="t-caption">Legal y técnicos</h2>
+          <h2 id="f-legal" class="t-caption">Legal</h2>
           <a href="#/terminos">Términos</a>
           <a href="#/privacidad">Privacidad</a>
-          <a href="#/tecnicos/sumate" id="footer-tecnico">¿Eres técnico SEC?</a>
+          <a href="#/tecnicos/sumate" id="footer-tecnico" data-stage-min="pmv" hidden>¿Eres técnico SEC?</a>
         </nav>
       </div>
       <hr class="divider">

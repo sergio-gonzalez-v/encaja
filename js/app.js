@@ -32,6 +32,31 @@
   })();
   function atLeast(stage) { return STAGES[STAGE] >= STAGES[stage]; }
 
+  /* MVP publicado: sin servicio de técnicos ni técnico asesor (decisión 17-dic-2026).
+     Se mantiene el consejo de seguridad genérico: consultar a un electricista autorizado SEC. */
+  var MVP = !atLeast('pmv');
+  var TEC_SEC = MVP ? 'un electricista autorizado SEC' : 'un técnico SEC';
+  var RIC_PENDIENTE = '[CONTENIDO PENDIENTE] Resumen de la RIC N°10' + (MVP ? '.' : ' validado por el técnico SEC asesor.');
+  if (MVP) {
+    C.SOLUCIONES[0].alerta.texto = 'Los relés e interruptores se instalan en la caja. Si no te sientes seguro, pide ayuda a un electricista autorizado SEC.';
+    C.GUIAS['cuando-llamar-a-un-tecnico'].titulo = 'Cuándo llamar a un electricista autorizado SEC';
+    C.TEMAS.forEach(function (t) {
+      if (t.slug === 'seguridad') {
+        t.resumen = 'Cuándo llamar a un electricista autorizado SEC · Qué pasa con tu seguro si instalas sin SEC';
+        t.bajada = 'Cuándo una instalación necesita a un electricista autorizado SEC.';
+      }
+    });
+    C.FAQ.forEach(function (g) {
+      g.items.forEach(function (it) {
+        if (it.q === '¿Instalan ustedes?') it.a = 'No. Cualquier trabajo en la caja o el tablero debe hacerlo un electricista autorizado SEC. Nosotros te decimos qué equipo calza con tu instalación.';
+        if (it.q === '¿Qué pasa si detectan un riesgo?') it.a = 'Te lo decimos primero y te recomendamos consultar a un electricista autorizado SEC antes de comprar.';
+      });
+    });
+    C.TERMINOS[1][1] = 'Cualquier intervención en el tablero o la caja debe hacerla un instalador autorizado SEC. Encaja no realiza ni coordina instalaciones.';
+    C.PRIVACIDAD = C.PRIVACIDAD.filter(function (r) { return r[0] !== 'Datos al técnico'; });
+    C.PRIVACIDAD[0][1] = 'Tus respuestas del diagnóstico (no te identifican) y, solo si lo pides, tu correo.';
+  }
+
   window.dataLayer = window.dataLayer || [];
   function track(event, params) {
     window.dataLayer.push(Object.assign({ event: event, site_stage: STAGE }, params || {}));
@@ -334,16 +359,16 @@
       ? 'Nos contaste que tu tablero no tiene diferencial de 30 mA.'
       : 'No estás seguro de que tu tablero tenga diferencial de 30 mA.';
     msg += s.vivienda === 'arriendo'
-      ? ' Antes de conectar equipos, pide al dueño que un técnico revise el tablero.'
-      : ' Antes de instalar cualquier equipo, un técnico debe revisar tu tablero.';
-    return alertBox('warning', 'Primero, consulta a un técnico SEC', msg, ' role="note"');
+      ? ' Antes de conectar equipos, pide al dueño que ' + (MVP ? TEC_SEC : 'un técnico') + ' revise el tablero.'
+      : ' Antes de instalar cualquier equipo, ' + (MVP ? TEC_SEC : 'un técnico') + ' debe revisar tu tablero.';
+    return alertBox('warning', 'Primero, consulta a ' + TEC_SEC, msg, ' role="note"');
   }
   function okAlert() {
     return alertBox('success', 'Tu tablero tiene protección diferencial', 'Nos contaste que tienes un diferencial de 30 mA: es la protección clave contra descargas eléctricas. Igual, baja el automático antes de instalar.');
   }
   function scopeAlert(s) {
-    if (s.objetivo === 'clima') return alertBox('info', 'Aún no tenemos un kit validado para climatización', 'Los equipos de climatización requieren revisar la carga y la instalación con un técnico SEC. Mientras, te dejamos un kit para empezar por las luces.');
-    if (s.objetivo === 'porton') return alertBox('info', 'Aún no tenemos un kit validado para portones y accesos', 'Los portones y accesos requieren revisar la instalación con un técnico SEC. Mientras, te dejamos un kit para empezar por las luces.');
+    if (s.objetivo === 'clima') return alertBox('info', 'Aún no tenemos un kit validado para climatización', 'Los equipos de climatización requieren revisar la carga y la instalación con ' + TEC_SEC + '. Mientras, te dejamos un kit para empezar por las luces.');
+    if (s.objetivo === 'porton') return alertBox('info', 'Aún no tenemos un kit validado para portones y accesos', 'Los portones y accesos requieren revisar la instalación con ' + TEC_SEC + '. Mientras, te dejamos un kit para empezar por las luces.');
     return '';
   }
 
@@ -390,8 +415,8 @@
     { n: 4, name: 'diferencial', eyebrow: 'Seguridad de tu tablero', alert: ['info', 'Cómo reconocerlo', 'Es un interruptor del tablero con un botón de prueba marcado con “T”. No necesitas abrir el tablero para verlo.'], questions: [
       { key: 'diferencial', title: '¿Tu tablero tiene un protector diferencial de 30 mA?', options: [
         { v: 'si', t: 'Sí, tiene botón de prueba “T”', h: '' },
-        { v: 'no', t: 'No tiene', h: 'Te recomendaremos revisarlo con un técnico SEC antes de instalar.' },
-        { v: 'no_seguro', t: 'No estoy seguro', h: 'Lo tomamos como señal para que lo revise un técnico SEC.' }] }] },
+        { v: 'no', t: 'No tiene', h: 'Te recomendaremos revisarlo con ' + TEC_SEC + ' antes de instalar.' },
+        { v: 'no_seguro', t: 'No estoy seguro', h: 'Lo tomamos como señal para que lo revise ' + TEC_SEC + '.' }] }] },
     { n: 5, name: 'wifi', eyebrow: 'Tu conexión', questions: [
       { key: 'wifi', title: '¿Cómo es la señal de Wi-Fi en esa zona de la casa?', options: [
         { v: 'buena', t: 'Buena señal', h: 'Videos y videollamadas funcionan sin cortes.' },
@@ -440,7 +465,7 @@
             '<p class="t-body c-secondary">Te decimos qué interruptor, enchufe o relé calza con tu instalación antes de que compres.</p>' +
             diagButton('hero') +
             '<p class="t-caption c-secondary">Gratis · 3 minutos · sin registrarte</p>' +
-            '<p class="t-body-sm">¿Prefieres que lo instale un técnico? <a class="c-brand" href="#/tecnicos">Ver técnicos SEC</a></p>' +
+            (MVP ? '' : '<p class="t-body-sm">¿Prefieres que lo instale un técnico? <a class="c-brand" href="#/tecnicos">Ver técnicos SEC</a></p>') +
           '</div>' +
           '<div class="hero__media" role="img" aria-label="Caja eléctrica abierta con el punto ámbar del logo (foto pendiente)">' + icon('image') +
             '<p class="t-caption" aria-hidden="true">Foto pendiente: caja eléctrica abierta con el punto ámbar del logo</p></div>' +
@@ -459,7 +484,7 @@
         '</section>' +
         '<section class="section" aria-labelledby="como-funciona">' +
           '<h2 id="como-funciona" class="t-h2">Cómo funciona</h2>' +
-          steps([['Respondes 6 preguntas', 'En lenguaje de casa. Si no sabes una, eliges “No estoy seguro”.'], ['Recibes tu kit', 'Con el porqué de cada pieza, según tu caja y tu instalación.'], ['Lo compras o lo instala un técnico', 'Tú decides. Si vemos riesgo, primero te recomendamos un técnico SEC.']]) +
+          steps([['Respondes 6 preguntas', 'En lenguaje de casa. Si no sabes una, eliges “No estoy seguro”.'], ['Recibes tu kit', 'Con el porqué de cada pieza, según tu caja y tu instalación.'], (MVP ? ['Lo compras con información', 'Tú decides cuándo y dónde. Si vemos riesgo, primero te recomendamos que lo revise ' + TEC_SEC + '.'] : ['Lo compras o lo instala un técnico', 'Tú decides. Si vemos riesgo, primero te recomendamos un técnico SEC.'])]) +
           '<div>' + diagButton('how_it_works') + '</div>' +
         '</section>' +
         '<section class="section" aria-labelledby="automatizar">' +
@@ -470,8 +495,8 @@
         '</section>' +
         '<section class="safety" aria-labelledby="seguridad-primero">' +
           '<div class="safety__body">' + icon('info') + '<div class="stack-2"><h2 id="seguridad-primero" class="t-label c-brand">Seguridad primero</h2>' +
-            '<p class="t-body-sm">Si vemos riesgo en tu instalación, te lo decimos primero y te recomendamos un técnico SEC antes que cualquier compra.</p></div></div>' +
-          '<a class="link-inline" href="#/tecnicos">Conoce a los técnicos SEC</a>' +
+            '<p class="t-body-sm">Si vemos riesgo en tu instalación, te lo decimos primero y te recomendamos ' + (MVP ? 'consultar a ' + TEC_SEC + ' antes de comprar' : 'un técnico SEC antes que cualquier compra') + '.</p></div></div>' +
+          (MVP ? '' : '<a class="link-inline" href="#/tecnicos">Conoce a los técnicos SEC</a>') +
         '</section>' +
         '<section class="section" aria-labelledby="confiar">' +
           '<h2 id="confiar" class="t-h2">Por qué confiar en Encaja</h2>' +
@@ -580,7 +605,7 @@
       html: '<div class="container page">' + breadcrumb(bc) +
         '<div class="page-title">' + eyebrow('Guías') + '<h1 class="t-h1">Guías de domótica para tu casa</h1>' +
           '<p class="t-body c-secondary">Cómo funciona, cómo se conectan las piezas y casos prácticos según tu casa, tus ambientes y el sistema que ya usas.</p></div>' +
-        alertBox('warning', 'Te enseñamos a reconocer y elegir, nunca a cablear', 'Si algo exige abrir el tablero o conectar cables, te lo decimos y te derivamos a un técnico SEC.') +
+        alertBox('warning', 'Te enseñamos a reconocer y elegir, nunca a cablear', 'Si algo exige abrir el tablero o conectar cables, te lo decimos y ' + (MVP ? 'te recomendamos acudir a ' + TEC_SEC : 'te derivamos a un técnico SEC') + '.') +
         '<ul class="cards">' + C.TEMAS.map(function (t) {
           return card({ etiqueta: 'TEMA', titulo: t.nombre, texto: t.resumen, enlace: 'Ver guías', href: '#/guias/temas/' + t.slug });
         }).join('') + '</ul>' +
@@ -624,7 +649,7 @@
       '</div>' +
       '<p class="t-body-sm c-secondary">Si no lo ves claro, sigue igual: solo te recomendaremos equipos que funcionan sin neutro.</p>' +
       '<details><summary>Ver qué dice la norma (RIC N°10)</summary>' +
-        '<p class="t-body-sm c-secondary">[CONTENIDO PENDIENTE] Resumen de la RIC N°10 validado por el técnico SEC asesor.</p>' +
+        '<p class="t-body-sm c-secondary">' + RIC_PENDIENTE + '</p>' +
       '</details></section>';
   }
 
@@ -645,10 +670,10 @@
         guideReference() +
         '<section class="prose"><h2 class="t-h2">Caso práctico: departamento nuevo vs. casa antigua</h2><p class="t-body c-secondary">En construcciones recientes es común encontrar neutro en la caja. En casas antiguas muchas veces solo hay dos cables: ahí conviene un relé sin neutro.</p></section>' +
         '<section class="prose"><h2 class="t-h2">Qué significa para tu compra</h2><p class="t-body c-secondary">Con neutro puedes usar un relé estándar, más estable. Sin neutro o con dudas, te sirve un relé sin neutro con capacitor y un hub Zigbee.</p></section>' +
-        '<div>' + accordion('Qué dice la norma (RIC N°10)', '[CONTENIDO PENDIENTE] Resumen de la RIC N°10 validado por el técnico SEC asesor.', false) + '</div>';
+        '<div>' + accordion('Qué dice la norma (RIC N°10)', RIC_PENDIENTE, false) + '</div>';
     } else {
       body = '<div class="page-title">' + eyebrow(tema.nombre) + '<h1 class="t-h1">' + g.titulo + '</h1><p class="t-body c-secondary">' + g.bajada + '</p></div>' +
-        alertBox('info', 'Guía en preparación', 'Estamos escribiendo esta guía con el técnico SEC asesor. Mientras, el diagnóstico te dice qué funciona en tu casa.');
+        alertBox('info', 'Guía en preparación', 'Estamos escribiendo esta guía' + (MVP ? '' : ' con el técnico SEC asesor') + '. Mientras, el diagnóstico te dice qué funciona en tu casa.');
     }
     return {
       title: g.titulo, cta: true, ld: ld,
@@ -877,7 +902,7 @@
         '<section class="prose"><h2 class="t-h2">Por qué existimos</h2><p class="t-body c-secondary">Mucha gente compra un interruptor o un relé inteligente que no calza con su instalación. Encaja te dice qué funciona antes de comprar.</p></section>' +
         '<section class="prose"><h2 class="t-h2">Qué somos</h2><p class="t-body c-secondary">Un recomendador independiente hecho en Chile. No vendemos productos.</p></section>' +
         '<section class="section"><h2 class="t-h2">Nuestros principios</h2>' +
-          steps([['Seguridad primero', 'Si vemos un riesgo, te recomendamos un técnico antes que cualquier compra.'], ['Explicar cada recomendación', 'Cada equipo te dice por qué te sirve.'], ['Independencia visible', 'Declaramos nuestros enlaces de afiliado y cómo elegimos.']], true) + '</section>' +
+          steps([['Seguridad primero', MVP ? 'Si vemos un riesgo, te recomendamos consultar a ' + TEC_SEC + ' antes de comprar.' : 'Si vemos un riesgo, te recomendamos un técnico antes que cualquier compra.'], ['Explicar cada recomendación', 'Cada equipo te dice por qué te sirve.'], ['Independencia visible', 'Declaramos nuestros enlaces de afiliado y cómo elegimos.']], true) + '</section>' +
         '<section class="prose"><h2 class="t-h2">Quiénes somos</h2><p class="t-body c-secondary">[CONTENIDO PENDIENTE] El equipo detrás del proyecto.</p></section>' +
         ctaPanel('Prueba Encaja', 'Revisa tu casa en 3 minutos.', 'about') +
       '</div>'
@@ -959,7 +984,7 @@
         '<section class="section section--tight" aria-labelledby="mk-compra"><h2 id="mk-compra" class="t-h3">¿Dónde lo compro?</h2>' + buyList(kit) + '</section>' +
         '<div class="cta-actions">' +
           '<a class="btn btn--secondary" href="#/diagnostico/paso-1" data-action="redo">Rehacer el diagnóstico</a>' +
-          '<a class="btn btn--primary" href="#/tecnicos" data-event="sec_help_click" data-cta-location="saved_kit">Quiero ayuda de un técnico</a>' +
+          (MVP ? '' : '<a class="btn btn--primary" href="#/tecnicos" data-event="sec_help_click" data-cta-location="saved_kit">Quiero ayuda de un técnico</a>') +
         '</div>' +
       '</div>',
       mount: function (root) {
@@ -1182,12 +1207,12 @@
 
     var head = '<div class="stack-2">' + eyebrow('Tu resultado') + '<h1 class="t-h1">Tu kit compatible</h1></div>';
     var safety = risk
-      ? '<div class="sec-derivation">' + riskAlert(s) + '<a class="btn btn--primary" href="' + (full ? '#/instalar' : '#/tecnicos') + '" data-event="sec_help_click" data-cta-location="risk_alert">Quiero ayuda de un técnico</a></div>'
+      ? '<div class="sec-derivation">' + riskAlert(s) + (MVP ? '' : '<a class="btn btn--primary" href="' + (full ? '#/instalar' : '#/tecnicos') + '" data-event="sec_help_click" data-cta-location="risk_alert">Quiero ayuda de un técnico</a>') + '</div>'
       : (full ? alertBox('success', 'Tu instalación es compatible', (s.neutro === 'si' ? 'Tienes neutro y diferencial de 30 mA.' : 'Tu kit funciona sin neutro y tienes diferencial de 30 mA.') + ' Puedes instalarlo tú o pedir un técnico SEC.') : okAlert());
     var chips = '<div class="stack-2"><div class="chips">' + houseChips(s).map(chip).join('') + '</div><a class="link-inline" href="#/diagnostico/paso-1">Ver y editar tus respuestas</a></div>';
     var kitTitle = '<h2 class="t-h2">' + (risk ? 'Tu kit, para después de la revisión' : 'Tu kit') + '</h2>';
     var asideCommon = '<section class="data-card data-card--subtle" aria-labelledby="eco"><h2 id="eco" class="t-label">' + eco[0] + '</h2><p class="t-body-sm c-secondary">' + eco[1] + '</p></section>' +
-      '<section class="data-card data-card--brand" aria-labelledby="armamos"><h2 id="armamos" class="t-label c-brand">Cómo armamos tu kit</h2><p class="t-body-sm">Reglas de compatibilidad basadas en la RIC N°10, revisadas por un técnico SEC asesor. Orientamos, no certificamos tu instalación.</p><a class="link-inline" href="#/como-elegimos">Cómo elegimos</a></section>';
+      '<section class="data-card data-card--brand" aria-labelledby="armamos"><h2 id="armamos" class="t-label c-brand">Cómo armamos tu kit</h2><p class="t-body-sm">Reglas de compatibilidad basadas en la RIC N°10' + (MVP ? '' : ', revisadas por un técnico SEC asesor') + '. Orientamos, no certificamos tu instalación.</p><a class="link-inline" href="#/como-elegimos">Cómo elegimos</a></section>';
 
     var mainHtml, aside;
     if (full) {
@@ -1216,10 +1241,8 @@
       mainHtml = head + safety + scopeAlert(s) + chips + kitTitle +
         '<div class="kit-list">' + kit.pieces.map(function (p) { return kitPiece(p); }).join('') + '</div>' +
         '<section class="panel panel--md" aria-labelledby="compra-title"><h2 id="compra-title" class="t-h3">¿Dónde lo compro?</h2>' +
-          '<p class="t-body-sm c-secondary">' + (risk ? 'Te sugerimos comprar después de la revisión del técnico. ' : '') + 'Cada botón abre en Mercado Libre la búsqueda del modelo de referencia, en una pestaña nueva.</p>' +
+          '<p class="t-body-sm c-secondary">' + (risk ? 'Te sugerimos comprar después de que ' + TEC_SEC + ' revise tu tablero. ' : '') + 'Cada botón abre en Mercado Libre la búsqueda del modelo de referencia, en una pestaña nueva.</p>' +
           buyList(kit) + '</section>' +
-        (risk ? '' : '<section class="cta-panel" aria-labelledby="tec-sec"><div class="stack-2"><h2 id="tec-sec" class="t-h3">¿Prefieres que lo instale un técnico?</h2><p class="t-body-sm c-secondary">Técnicos con licencia SEC verificada en las comunas del piloto.</p></div>' +
-          '<a class="btn btn--secondary" href="#/tecnicos" data-event="sec_help_click" data-cta-location="install_help">Quiero ayuda de un técnico</a></section>') +
         '<form class="data-card stack-4" id="form-guardar" novalidate aria-labelledby="guardar-title">' +
           '<div class="stack-2"><h2 id="guardar-title" class="t-h3">Guarda tu kit</h2><p class="t-body-sm c-secondary">Te lo enviamos por correo para que lo tengas a mano cuando compres.</p></div>' +
           field('correo-kit', 'Tu correo', 'Ej: nombre@correo.cl', '', 'email', 'email') +
@@ -1603,6 +1626,7 @@
       var gv = viewGuia(m[1]); return gv ? { key: path, view: gv } : { redirect: '#/guias' };
     }
     if (path === '/como-elegimos') return { key: path, view: viewComoElegimos() };
+    if (MVP && /^\/(tecnicos|instalar)(\/|$)/.test(path)) return { redirect: '#/' };
     if (path === '/tecnicos') return { key: path, view: viewTecnicos() };
     if (path === '/tecnicos/solicitud') {
       if (atLeast('full')) return { redirect: '#/instalar' };
@@ -1758,8 +1782,11 @@
 
   /* ---------- Etapa: aviso de vista previa y enlaces que cambian ---------- */
   (function stageChrome() {
-    var footerTec = document.getElementById('footer-tecnico');
-    if (!atLeast('pmv')) footerTec.setAttribute('href', '#/tecnicos');
+    // El HTML trae la versión MVP (sin técnicos). En PMV y Full se muestran los enlaces de técnicos.
+    if (!MVP) {
+      document.querySelectorAll('[data-stage-min]').forEach(function (el) { el.hidden = false; });
+      document.getElementById('f-legal').textContent = 'Legal y técnicos';
+    }
     document.getElementById('footer-afiliados').hidden = !atLeast('pmv');
     if (STAGE !== 'mvp') {
       document.getElementById('stage-banner').innerHTML = '<div class="stage-banner" role="region" aria-label="Vista previa de etapa"><div class="container stage-banner__inner">' + icon('info', 20) +
